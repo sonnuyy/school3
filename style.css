@@ -4,46 +4,18 @@
     box-sizing: border-box;
 }
 
-:root {
-    --primary-color: #6366F1;
-    --primary-dark: #4F46E5;
-    --primary-light: #EEF2FF;
-    --secondary-color: #EC4899;
-    --secondary-light: #FDF2F8;
-    --accent-color: #F59E0B;
-    --accent-light: #FFFBEB;
-    --success-color: #10B981;
-    --purple: #8B5CF6;
-    --cyan: #06B6D4;
-    --pink: #F472B6;
-    --text-dark: #0F172A;
-    --text-medium: #475569;
-    --text-light: #94A3B8;
-    --text-white: #FFFFFF;
-    --bg-dark: #FFFFFF;
-    --bg-darker: #F8FAFC;
-    --bg-light: #FFFFFF;
-    --bg-white: #FFFFFF;
-    --bg-card: #FFFFFF;
-    --bg-card-hover: #F8FAFC;
-    --border-color: rgba(0, 0, 0, 0.06);
-    --shadow-sm: 0 2px 8px rgba(99, 102, 241, 0.1);
-    --shadow-md: 0 4px 16px rgba(99, 102, 241, 0.15);
-    --shadow-lg: 0 8px 32px rgba(99, 102, 241, 0.2);
-    --shadow-xl: 0 16px 64px rgba(99, 102, 241, 0.25);
-    --gradient-1: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
-    --gradient-2: linear-gradient(135deg, #F093FB 0%, #F5576C 100%);
-    --gradient-3: linear-gradient(135deg, #4FACFE 0%, #00F2FE 100%);
-    --gradient-4: linear-gradient(135deg, #43E97B 0%, #38F9D7 100%);
-}
-
 body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: 'Poppins', sans-serif;
     line-height: 1.7;
-    color: var(--text-dark);
-    background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+    background-color: #f3f4f6;
+    color: #1f2937;
     overflow-x: hidden;
     font-weight: 400;
+}
+
+header {
+    background-color: #1e3a8a;
+    color: white;
 }
 
 .container {
@@ -84,7 +56,7 @@ body {
 .logo h2 {
     font-size: 1.75rem;
     font-weight: 800;
-    background: var(--gradient-1);
+    background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -102,7 +74,7 @@ body {
 
 .nav-menu a {
     text-decoration: none;
-    color: var(--text-medium);
+    color: #475569;
     font-weight: 600;
     font-size: 0.95rem;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -121,14 +93,14 @@ body {
     transform: translateX(-50%);
     width: 0;
     height: 3px;
-    background: var(--gradient-1);
+    background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
     border-radius: 2px;
     transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .nav-menu a:hover {
-    color: var(--primary-color);
-    background: var(--primary-light);
+    color: #6366F1;
+    background: #EEF2FF;
 }
 
 .nav-menu a:hover::after,
@@ -137,8 +109,8 @@ body {
 }
 
 .nav-menu a.active {
-    color: var(--primary-color);
-    background: var(--primary-light);
+    color: #6366F1;
+    background: #EEF2FF;
 }
 
 .menu-toggle {
@@ -154,24 +126,17 @@ body {
 .menu-toggle span {
     width: 25px;
     height: 3px;
-    background: var(--primary-color);
+    background: #6366F1;
     border-radius: 3px;
     transition: all 0.3s ease;
 }
 
 /* Hero Section */
 .hero {
-    position: relative;
-    min-height: 95vh;
-    background: linear-gradient(135deg, #667EEA 0%, #764BA2 25%, #F093FB 50%, #F5576C 75%, #4FACFE 100%);
-    background-size: 400% 400%;
-    animation: gradientShift 15s ease infinite;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(to right, #1e3a8a, #3b82f6);
     color: white;
-    overflow: hidden;
-    padding: 8rem 0 6rem;
 }
 
 @keyframes gradientShift {
@@ -733,10 +698,18 @@ a.btn-outline {
 }
 
 .diary-icon {
-    font-size: 6rem;
-    margin-bottom: 2rem;
-    filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.2));
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 2rem;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
     animation: float 3s ease-in-out infinite;
+}
+.diary-icon .icon-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 @keyframes float {
@@ -829,12 +802,19 @@ a.btn-outline {
 }
 
 .profile-icon {
-    font-size: 5rem;
-    margin-bottom: 2rem;
-    filter: drop-shadow(0 4px 15px rgba(99, 102, 241, 0.3));
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 2rem;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.2);
     transition: transform 0.3s ease;
 }
-
+.profile-icon .icon-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
 .profile-card:hover .profile-icon {
     transform: scale(1.1) rotate(5deg);
 }
@@ -1027,13 +1007,19 @@ a.btn-outline {
 }
 
 .info-icon {
-    font-size: 4rem;
-    margin-bottom: 2rem;
-    text-align: center;
-    filter: drop-shadow(0 4px 15px rgba(99, 102, 241, 0.2));
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 2rem;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.2);
     transition: transform 0.3s ease;
 }
-
+.info-icon .icon-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
 .info-card:hover .info-icon {
     transform: scale(1.1) rotate(-5deg);
 }
@@ -1292,11 +1278,13 @@ a.btn-outline {
     align-items: center;
 }
 
-.sports-placeholder {
-    font-size: 12rem;
-    opacity: 0.3;
-    filter: blur(3px);
-    animation: float 4s ease-in-out infinite;
+.sports-img {
+    width: 100%;
+    max-width: 420px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
 }
 
 /* Gallery Section */
@@ -1327,21 +1315,15 @@ a.btn-outline {
     border-color: rgba(99, 102, 241, 0.3);
 }
 
-.gallery-placeholder {
+.gallery-img {
     width: 100%;
     height: 280px;
-    background: var(--gradient-1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 6rem;
-    color: white;
-    opacity: 0.9;
-    transition: all 0.3s ease;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
 }
 
-.gallery-item:hover .gallery-placeholder {
-    opacity: 1;
+.gallery-item:hover .gallery-img {
     transform: scale(1.05);
 }
 
@@ -1433,12 +1415,19 @@ a.btn-outline {
 }
 
 .contact-icon {
-    font-size: 4rem;
-    margin-bottom: 2rem;
-    filter: drop-shadow(0 4px 15px rgba(99, 102, 241, 0.2));
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 2rem;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.2);
     transition: transform 0.3s ease;
 }
-
+.contact-icon .icon-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
 .contact-card:hover .contact-icon {
     transform: scale(1.1) rotate(5deg);
 }
@@ -1616,8 +1605,9 @@ a.btn-outline {
         gap: 2rem;
     }
 
-    .sports-placeholder {
-        font-size: 8rem;
+    .sports-img {
+        max-width: 100%;
+        height: 240px;
     }
 
     .collective-tabs {
